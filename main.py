@@ -20,6 +20,10 @@ LINE = (
 
 
 def main() -> None:
+    # The gate allows at most 160 characters; fail loudly in
+    # development rather than ever writing an over-long alibi.
+    if not 1 <= len(LINE) <= 160:
+        raise ValueError("alibi must be between 1 and 160 characters")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
